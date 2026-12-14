@@ -1,51 +1,53 @@
+> 🌐 [English](README.md) | [简体中文](README_zh.md)
+
 # NeeView+
 
-NeeView+ 是基于 [NeeView](https://github.com/neelabo/NeeView) 的增强版本，新增基于 AI 模型的图像增强功能。它完整继承了 NeeView 的图片/压缩包阅读能力，并通过 AI 模型对图像进行放大与画质增强。
+NeeView+ is an enhanced build of [NeeView](https://github.com/neelabo/NeeView) that adds AI model-based image enhancement. It keeps all of NeeView's image and compressed-file reading features while using AI models to enlarge and improve images.
 
-本项目为独立修改版本，与上游 NeeView 项目无关联。
+This is an independent modification and is not affiliated with the upstream NeeView project.
 
-## 功能特性
+## Features
 
-- **AI 图像增强**：waifu2x / Real-CUGAN / Real-ESRGAN，基于 ncnn + Vulkan GPU
-- 可选择 GPU 设备；必须使用 Vulkan（不提供 CPU 回退）
-- 近灰度像素钳位，减少图像放大后出现的色块与偏色
-- 快速预读 + 内存/磁盘缓存；缓存格式可选 JPEG 或 PNG
-- 完整继承上游 NeeView 特性：bmp/jpg/gif/tiff/png/webp/ico/WIC 图片、zip/rar/7z/lzh/cbz/cbr/cb7、递归压缩包、PDF、视频播放、触摸操作、鼠标手势、按键与手势自定义、拖拽移动/旋转/缩放、放大镜、双页模式、全屏、幻灯片、Susie 插件、脚本扩展
+- **AI image enhancement**: waifu2x / Real-CUGAN / Real-ESRGAN via ncnn + Vulkan GPU
+- Selectable GPU device; Vulkan required (no CPU fallback)
+- Grayscale-pixel clamping to reduce color blocks / color casts after upscaling
+- Fast preload plus memory/disk cache; cache format JPEG or PNG
+- Everything from upstream NeeView: bmp/jpg/gif/tiff/png/webp/ico/WIC images, zip/rar/7z/lzh/cbz/cbr/cb7, recursive archives, PDF, video playback, touch, mouse gestures, key and gesture customization, drag-to-move/rotate/scale, loupe, facing mode, full screen, slide show, Susie plugins, script extensions
 
-## 系统要求
+## System Requirements
 
-- Windows 10 64 位或更高版本
-- 支持 Vulkan 的显卡（AI 图像增强必需）
+- Windows 10 64-bit or higher
+- A GPU with Vulkan support (required for AI image enhancement)
 
-## 安装方式
+## Installation
 
-1. 从 [Releases](https://github.com/ruzhe85/NeeView-Plus/releases) 下载便携版 zip 并解压。
-2. 运行 `NeeView.exe`。配置、历史记录等用户数据保存在 `Profile` 文件夹；更新时只替换程序文件即可保留设置。
-3. **AI 模型需单独下载**（不随程序内置）：将模型包放到 `upscale\models` 目录下。子文件夹名称不限——程序会扫描该目录下的每个文件夹，只要同时含有 `.param` 和 `.bin` 文件就会自动识别为模型，引擎由 `.param` 内容判定；也可以把文件直接放在 `upscale\models` 根目录。然后在「设置 → AI 超分 → 模型」中选择。
-4. 卸载只需删除文件夹。
+1. Download the portable zip from [Releases](https://github.com/ruzhe85/NeeView-Plus/releases) and extract it.
+2. Run `NeeView.exe`. Configuration, history and other user data are stored in the `Profile` folder; updating only the program files preserves your settings.
+3. **AI models are distributed separately** (not bundled). Download a model pack and place it under `upscale\models`. Any subfolder name works: the app scans every folder there for a matching `.param` + `.bin` pair and detects the engine from the `.param` file. You can also put the files directly in `upscale\models`. Then select the model in Settings -> AI Upscale -> Model.
+4. To uninstall, simply delete the folder.
 
-## 开发环境
+## Development Environment
 
 - Visual Studio 2026
   - .NET Desktop Development
   - Desktop development in C++
 
-## 项目地址
+## Project
 
 - [github.com/ruzhe85/NeeView-Plus](https://github.com/ruzhe85/NeeView-Plus)
 
-问题反馈与功能建议请提交到上述仓库的 Issues。
+Please report issues and feature requests in the repository's Issues.
 
-## 许可协议
+## License
 
-NeeView+ 与上游 NeeView 一样采用 MIT 许可协议。
+NeeView+ is distributed under the MIT License, same as upstream NeeView.
 
-- 基于 NeeView — Copyright (c) 2016-2026 Ito Mitsuhiro (nee)
-- 修改部分 Copyright (c) 2026 Ruzhe
+- Based on NeeView — Copyright (c) 2016-2026 Ito Mitsuhiro (nee)
+- Modifications Copyright (c) 2026 Ruzhe
 
-详见 [LICENSE](LICENSE)。程序内「关于」页的许可说明（中文/英文）见 `README.zh-Hans.html` / `README.html`。
+See [LICENSE](LICENSE). The in-app About page shows license notes in Chinese/English (`README.zh-Hans.html` / `README.html`).
 
-### AI 组件
+### AI Components
 
-- ncnn — BSD-3-Clause，<https://github.com/Tencent/ncnn>
-- waifu2x-ncnn-vulkan / Real-CUGAN / Real-ESRGAN 模型 — 许可请见各模型作者。
+- ncnn — BSD-3-Clause, <https://github.com/Tencent/ncnn>
+- waifu2x-ncnn-vulkan / Real-CUGAN / Real-ESRGAN models — see the respective model authors for licenses.
