@@ -244,3 +244,6 @@ launchSettings.json
 /docs/sample.md
 /docs/_*.ps1
 /.github/copilot-instructions.md
+
+# NeeView+: upstream docs CI not used
+.github/workflows/jekyll-gh-pages.yml
