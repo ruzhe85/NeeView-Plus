@@ -114,7 +114,18 @@ namespace NeeView
             var content = GetContent(source, suffix);
             var pictureInfo = content?.Element.Page.Content?.PictureInfo;
             if (pictureInfo is null) return "";
-            return StringFormatTools.FormatValue(format, (int)pictureInfo.OriginalSize.Width) + " x " + StringFormatTools.FormatValue(format, (int)pictureInfo.OriginalSize.Height);
+
+            var text = StringFormatTools.FormatValue(format, (int)pictureInfo.OriginalSize.Width) + " x " + StringFormatTools.FormatValue(format, (int)pictureInfo.OriginalSize.Height);
+
+            // 若参与 AI 超分，同时显示超分后的分辨率
+            var upscale = Config.Current.Upscale;
+            if (upscale.ShouldUpscale(pictureInfo.OriginalSize))
+            {
+                var factor = Math.Max(1, upscale.Scale);
+                text += " → " + StringFormatTools.FormatValue(format, (int)(pictureInfo.OriginalSize.Width * factor)) + " x " + StringFormatTools.FormatValue(format, (int)(pictureInfo.OriginalSize.Height * factor)) + $" (AI x{factor})";
+            }
+
+            return text;
         }
 
         private static string GetViewScaleWord(TitleSource source, string format, string suffix)

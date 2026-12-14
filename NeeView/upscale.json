@@ -1,0 +1,14 @@
+﻿{
+    "IsEnabled":  true,
+    "NcnnModelDirectory":  "upscale\\models\\models-cunet",
+    "TileSize":  200,
+    "Engine":  "waifu2x",
+    "Scale":  2,
+    "NoiseLevel":  0,
+    "UpscaleBelowWidth":  1600,
+    "MaxSourcePixels":  4000000,
+    "IsDiskCacheEnabled":  true,
+    "DiskCacheSizeMB":  4096,
+    "CacheImageFormat":  "jpeg",
+    "CacheJpegQuality":  90
+}

@@ -25,6 +25,7 @@ namespace NeeView.Setting
                 new SettingPageStartUp(),
                 new SettingPageSaveData(),
                 new SettingPageMemoryAndPerformance(),
+                new SettingPageUpscale(),
                 new SettingPageThumbnail(),
                 new SettingPageNotify(),
             };

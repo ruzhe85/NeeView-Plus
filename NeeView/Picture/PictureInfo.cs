@@ -1,4 +1,5 @@
 ﻿using NeeView.Media.Imaging.Metadata;
+using System;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
@@ -47,6 +48,22 @@ namespace NeeView
         /// 画像サイズが制限された本来の画像サイズと異なる値である
         /// </summary>
         public bool IsLimited => Size != OriginalSize;
+
+        /// <summary>
+        /// 应用 AI 超分后的显示尺寸。
+        /// 每次读取都重新判断设置，因此开关超分会立刻反映到尺寸上。
+        /// </summary>
+        public Size EffectiveSize
+        {
+            get
+            {
+                var upscale = Config.Current.Upscale;
+                if (!upscale.ShouldUpscale(OriginalSize)) return Size;
+
+                var factor = Math.Max(1, upscale.Scale);
+                return new Size(Size.Width * factor, Size.Height * factor);
+            }
+        }
 
         /// <summary>
         /// 画像解像度を適用したサイズ

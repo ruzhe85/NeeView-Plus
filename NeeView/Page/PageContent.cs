@@ -150,7 +150,7 @@ namespace NeeView
                 DataSize = dataSource?.DataSize ?? 0,
                 ErrorMessage = dataSource?.ErrorMessage,
                 PictureInfo = pictureInfo,
-                Size = pictureInfo?.Size ?? UndefinedSize,
+                Size = pictureInfo?.EffectiveSize ?? UndefinedSize,
                 AspectSize = pictureInfo?.AspectSize ?? UndefinedSize,
             };
         }

@@ -38,6 +38,8 @@ namespace NeeView
 
         public PerformanceConfig Performance { get; set; } = new PerformanceConfig();
 
+        public UpscaleConfig Upscale { get; set; } = new UpscaleConfig();
+
         public ImageConfig Image { get; set; } = new ImageConfig();
 
         public ArchiveConfig Archive { get; set; } = new ArchiveConfig();

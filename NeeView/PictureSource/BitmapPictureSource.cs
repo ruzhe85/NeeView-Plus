@@ -52,6 +52,37 @@ namespace NeeView
                 size = new Size(size.Width, 0);
             }
 
+            // AI 超分。禁用或失败时返回 null，回退到常规解码。
+            // 这里若让异常外泄会导致整页显示失败，因此必须全部吞掉。
+            try
+            {
+                var upscaleIdentity = string.Join("|",
+                    ArchiveEntry.Archive.Ident,
+                    ArchiveEntry.EntryName,
+                    ArchiveEntry.Length,
+                    ArchiveEntry.LastWriteTime.Ticks);
+                var upscaled = await UpscaleService.Current.TryCreateAsync(upscaleIdentity, ArchiveEntry.EntryName, PictureInfo?.OriginalSize ?? Size.Empty, stream, token);
+                if (upscaled != null)
+                {
+                    UpscaleService.LogInfo($"applied: {ArchiveEntry.EntryName} original={PictureInfo?.OriginalSize.Width:f0}x{PictureInfo?.OriginalSize.Height:f0} -> {upscaled.PixelWidth}x{upscaled.PixelHeight}");
+                    PictureInfo?.SetPixelInfo(upscaled);
+                    return upscaled;
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Upscale failed: {ex.Message}");
+            }
+
+            if (stream.CanSeek)
+            {
+                stream.Seek(0, SeekOrigin.Begin);
+            }
+
             var bitmapSource = _bitmapFactory.CreateBitmapSource(stream, PictureInfo?.BitmapInfo, size, setting, token);
 
             // 色情報とBPP設定。

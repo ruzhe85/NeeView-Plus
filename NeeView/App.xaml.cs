@@ -284,6 +284,9 @@ namespace NeeView
             }
 
             // initialize after UserSetting
+            Trace.WriteLine("Initialize AI upscale models");
+            UpscaleModelList.Refresh();
+
             Trace.WriteLine("Initialize temporary");
             InitializeTemporary(Config.Current);
 

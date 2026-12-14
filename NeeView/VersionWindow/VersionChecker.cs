@@ -18,7 +18,7 @@ namespace NeeView
     {
         private volatile bool _isChecking = false;
         private volatile bool _isChecked = false;
-        private string _latestVersionUrl = "https://github.com/neelabo/NeeView/releases";
+        private string _latestVersionUrl = "https://github.com/ruzhe85/NeeView-Plus/releases";
         private bool _isExistNewVersion;
         private string? _message;
 
@@ -119,7 +119,7 @@ namespace NeeView
             client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
             client.DefaultRequestHeaders.Add("X-GitHub-Api-Version", "2022-11-28");
 
-            var requestUrl = "https://api.github.com/repos/neelabo/NeeView/releases/latest";
+            var requestUrl = "https://api.github.com/repos/ruzhe85/NeeView-Plus/releases/latest";
 
             var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower, };
             var response = await client.GetFromJsonAsync<GitHubRelease>(requestUrl, options, token);

@@ -130,7 +130,15 @@ namespace NeeView
             {
                 case InformationKey.Dimensions:
                     if (pictureInfo is null || pictureInfo.OriginalSize.Width <= 0.0 || pictureInfo.OriginalSize.Height <= 0.0) return null;
-                    return $"{(int)pictureInfo.OriginalSize.Width} x {(int)pictureInfo.OriginalSize.Height}" + (pictureInfo.IsLimited ? "*" : "");
+                    var dimensions = $"{(int)pictureInfo.OriginalSize.Width} x {(int)pictureInfo.OriginalSize.Height}" + (pictureInfo.IsLimited ? "*" : "");
+                    // 若参与 AI 超分，同时给出超分后的分辨率
+                    var upscale = Config.Current.Upscale;
+                    if (upscale.ShouldUpscale(pictureInfo.OriginalSize))
+                    {
+                        var factor = Math.Max(1, upscale.Scale);
+                        dimensions += $" → {(int)(pictureInfo.OriginalSize.Width * factor)} x {(int)(pictureInfo.OriginalSize.Height * factor)} (AI x{factor})";
+                    }
+                    return dimensions;
                 case InformationKey.BitDepth:
                     return new FormatValue(pictureInfo?.BitsPerPixel, "{0}", FormatValue.NotDefaultValueConverter<int>);
                 case InformationKey.HorizontalResolution:

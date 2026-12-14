@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using NeeView.Properties;
+using System;
 using System.Windows;
 using System.Windows.Media.Imaging;
 
@@ -12,7 +13,11 @@ namespace NeeView
     {
         public VersionWindowViewModel()
         {
-            var readmeFile = (TextResources.Culture.Name == "ja") ? "README.ja-jp.html" : "README.html";
+            // NeeView+: 中文用 README.zh-Hans.html，其余用英文 README.html
+            var culture = TextResources.Culture.Name ?? "";
+            var readmeFile = culture.StartsWith("zh", StringComparison.OrdinalIgnoreCase)
+                ? "README.zh-Hans.html"
+                : "README.html";
             LicenseUri = "file://" + Environment.AssemblyFolder.Replace('\\', '/').TrimEnd('/') + $"/{readmeFile}";
 
             this.Icon = ResourceBitmapUtility.GetIconBitmapFrame("/Resources/App.ico", 256);

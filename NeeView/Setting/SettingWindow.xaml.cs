@@ -94,6 +94,9 @@ namespace NeeView.Setting
             {
                 _vm.Save();
             }
+
+            // AI 超分等影响页面尺寸的设置，统一在这里生效
+            UpscaleService.ApplyPendingLayoutChange();
         }
 
         private void Window_Deactivated(object? sender, EventArgs e)
