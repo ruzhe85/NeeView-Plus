@@ -2704,3 +2704,16 @@ ZipArchiveConfig.SupportFileTypes.Remarks=仅支持 ZIP 格式。
 ZipEncoding.Auto=自动
 ZipEncoding.Local=本地
 ZipEncoding.UTF8=UTF-8
+
+SettingPage.Upscale=AI 超分
+UpscaleConfig.IsEnabled=启用 AI 超分
+UpscaleConfig.ModelId=模型
+UpscaleConfig.GpuDeviceIndex=GPU 设备
+UpscaleConfig.TileSize=推理分块大小
+UpscaleConfig.UpscaleBelowWidth=宽度不超过此值时超分
+UpscaleConfig.MaxSourcePixels=超过此像素数则跳过
+UpscaleConfig.IsDiskCacheEnabled=启用磁盘缓存
+UpscaleConfig.DiskCacheSizeMB=磁盘缓存上限 (MB)
+UpscaleConfig.CacheImageFormat=缓存图片格式
+UpscaleConfig.CacheJpegQuality=JPEG 质量
+UpscaleConfig.IsLogEnabled=输出诊断日志（调试用）

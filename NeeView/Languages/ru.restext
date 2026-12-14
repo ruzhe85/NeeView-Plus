@@ -2713,3 +2713,16 @@ ZipArchiveConfig.SupportFileTypes.Remarks=Поддерживается толь�
 ZipEncoding.Auto=Авто
 ZipEncoding.Local=Локальная
 ZipEncoding.UTF8=UTF-8
+
+SettingPage.Upscale=AI Upscale
+UpscaleConfig.IsEnabled=Enable AI upscaling
+UpscaleConfig.ModelId=Model
+UpscaleConfig.GpuDeviceIndex=GPU device
+UpscaleConfig.TileSize=Inference tile size
+UpscaleConfig.UpscaleBelowWidth=Upscale when width is below this value
+UpscaleConfig.MaxSourcePixels=Skip when exceeding this pixel count
+UpscaleConfig.IsDiskCacheEnabled=Enable disk cache
+UpscaleConfig.DiskCacheSizeMB=Disk cache limit (MB)
+UpscaleConfig.CacheImageFormat=Cache image format
+UpscaleConfig.CacheJpegQuality=JPEG quality
+UpscaleConfig.IsLogEnabled=Write diagnostic log (debug)

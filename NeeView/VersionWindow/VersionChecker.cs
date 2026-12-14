@@ -75,7 +75,10 @@ namespace NeeView
                 var release = await GetLatestReleaseAsync(token);
                 if (release is not null)
                 {
-                    LatestVersion = new FormatVersion(Environment.SolutionName, release.TagName);
+                    // 发布 tag 形如 "v46.3.4312"，FormatVersion 不认 "v" 前缀；
+                    // 且 build 号是内部提交数，比较时按 主.次 对齐，避免误报新版本。
+                    var tag = (release.TagName ?? "").TrimStart('v', 'V');
+                    LatestVersion = new FormatVersion(Environment.SolutionName, tag) with { BuildVersion = 0 };
                     LatestVersionUrl = release.HtmlUrl;
 
                     Debug.WriteLine($"Current: {CurrentVersion}, Latest: {LatestVersion}");
