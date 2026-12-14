@@ -1,87 +1,51 @@
-# <img src="docs/assets/images/AppIcon.png" align="absmiddle"/>  NeeView
+# NeeView+
 
-**[NeeView Portal Site (English/日本語)](https://neelabo.github.io/NeeView)**
+NeeView+ 是基于 [NeeView](https://github.com/neelabo/NeeView) 的增强版本，新增基于 AI 模型的图像增强功能。它完整继承了 NeeView 的图片/压缩包阅读能力，并通过 AI 模型对图像进行放大与画质增强。
 
-> [!WARNING]
-> The only official NeeView website is `neelabo.github.io/NeeView`.  
-> Any other sites featuring NeeView as their main content may be imposters and are dangerous.
+本项目为独立修改版本，与上游 NeeView 项目无关联。
 
-### Screenshot
-![Screenshot](docs/assets/images/NeeView42.en-us.jpg)
+## 功能特性
 
-## Notice
+- **AI 图像增强**：waifu2x / Real-CUGAN / Real-ESRGAN，基于 ncnn + Vulkan GPU
+- 可选择 GPU 设备；必须使用 Vulkan（不提供 CPU 回退）
+- 近灰度像素钳位，减少图像放大后出现的色块与偏色
+- 快速预读 + 内存/磁盘缓存；缓存格式可选 JPEG 或 PNG
+- 完整继承上游 NeeView 特性：bmp/jpg/gif/tiff/png/webp/ico/WIC 图片、zip/rar/7z/lzh/cbz/cbr/cb7、递归压缩包、PDF、视频播放、触摸操作、鼠标手势、按键与手势自定义、拖拽移动/旋转/缩放、放大镜、双页模式、全屏、幻灯片、Susie 插件、脚本扩展
 
-> [!IMPORTANT]
-> Installer version: The installation type has been changed to Per-User.
+## 系统要求
 
-Starting with v45.0, the installation type changes to Per-User, eliminating the need for administrator privileges.
-Per-Machine installations from v44.1 or earlier cannot coexist and must be uninstalled first. If the new installer detects a v44.1 or earlier installation, it will display a dialog prompting uninstallation and halt the installation process. User data will be carried over.
+- Windows 10 64 位或更高版本
+- 支持 Vulkan 的显卡（AI 图像增强必需）
 
-## Description
+## 安装方式
 
-An image viewer that allows you to browse images in folders and compressed files like a book.
-Powerful customization is available.
+1. 从 [Releases](https://github.com/ruzhe85/NeeView-Plus/releases) 下载便携版 zip 并解压。
+2. 运行 `NeeView.exe`。配置、历史记录等用户数据保存在 `Profile` 文件夹；更新时只替换程序文件即可保留设置。
+3. **AI 模型需单独下载**（不随程序内置）：将模型包放到 `upscale\models` 目录下。子文件夹名称不限——程序会扫描该目录下的每个文件夹，只要同时含有 `.param` 和 `.bin` 文件就会自动识别为模型，引擎由 `.param` 内容判定；也可以把文件直接放在 `upscale\models` 根目录。然后在「设置 → AI 超分 → 模型」中选择。
+4. 卸载只需删除文件夹。
 
-- Supported image format (bmp, jpg, gif, tiff, png, webp, ico, WIC images)
-- Compressed file support (zip, rar, 7z, lzh, cbr, cbz, cb7, ...)
-- Recursive compressed file support
-- PDF support
-- Video play support
-- Touch operation supported
-- Mouse gesture supported
-- Key customization, gesture setting
-- Movement, rotation, scaling by dragging
-- Loupe mode
-- Facing mode
-- Full screen mode
-- Slide show
-- Susie plugin support
-- Image drop from web browser
-- Command extension by scripts
+## 开发环境
 
-### System Requirements
+- Visual Studio 2026
+  - .NET Desktop Development
+  - Desktop development in C++
 
-* Windows 10 64bit or higher
+## 项目地址
 
-## Download
+- [github.com/ruzhe85/NeeView-Plus](https://github.com/ruzhe85/NeeView-Plus)
 
-- [GitHub Releases](https://github.com/neelabo/NeeView/releases)
-- [Microsoft Store](https://www.microsoft.com/store/apps/9p24z53hc1jr)
-- [Vector](https://www.vector.co.jp/soft/winnt/art/se512262.html)
+问题反馈与功能建议请提交到上述仓库的 Issues。
 
-## Development Environment
+## 许可协议
 
-* VisualStudio 2026
-    -  .NET Desktop Development
-    - Desktop development in C++
+NeeView+ 与上游 NeeView 一样采用 MIT 许可协议。
 
-## Development of Language Files
+- 基于 NeeView — Copyright (c) 2016-2026 Ito Mitsuhiro (nee)
+- 修改部分 Copyright (c) 2026 Ruzhe
 
-- [Development of Language Files](NeeView/Languages)
+详见 [LICENSE](LICENSE)。程序内「关于」页的许可说明（中文/英文）见 `README.zh-Hans.html` / `README.html`。
 
-## Branching Strategy
+### AI 组件
 
-### master
-
-This is the main development branch. Basically, pull requests are accepted here.
-
-### version-XX
-
-Branches of each major version.
-When development of the next major version begins on the master branch, a branch is created to maintain the current major version.
-
-### feature-XX
-
-Branches for feature development.
-It will be removed when merged into the master branch.
-These branches are working branches and are not guaranteed in any way.
-
-## Versioning Strategy
-
-> MAJOR  . MINOR . BUILD
-
-Update the MAJOR version with any feature additions or changes.
-
-If there are no changes in functionality, such as bug fixes, the MINOR version will be updated.
-
-The BUILD version is automatically assigned the number of commits up to that revision. It is internal and not public.
+- ncnn — BSD-3-Clause，<https://github.com/Tencent/ncnn>
+- waifu2x-ncnn-vulkan / Real-CUGAN / Real-ESRGAN 模型 — 许可请见各模型作者。
