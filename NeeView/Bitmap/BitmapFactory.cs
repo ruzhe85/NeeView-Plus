@@ -67,6 +67,37 @@ namespace NeeView
         }
 
         /// <summary>
+        /// メモリ上の BitmapSource を高品質モード時に MagicScaler で再スケールする。
+        /// 超分後の 2x ビットマップを表示要求サイズへ縮小するために使用。
+        /// </summary>
+        public BitmapSource CreateBitmapSource(BitmapSource source, Size size, BitmapCreateSetting setting, CancellationToken token)
+        {
+            if (!size.IsEmpty && setting.Mode == BitmapCreateMode.HighQuality)
+            {
+                try
+                {
+                    using var pixelSource = new BitmapSourcePixelSource(source);
+                    return _magicScaler.Create(pixelSource, size, setting.ProcessImageSettings);
+                }
+                catch (OperationCanceledException)
+                {
+                    throw;
+                }
+                catch (OutOfMemoryException)
+                {
+                    throw;
+                }
+                catch (Exception ex)
+                {
+                    token.ThrowIfCancellationRequested();
+                    Debug.WriteLine("MagicScaler Failed:" + ex.Message);
+                }
+            }
+
+            return source;
+        }
+
+        /// <summary>
         /// Decode the image using standard functions, then process it with MagicScaler.
         /// </summary>
         /// <remarks>

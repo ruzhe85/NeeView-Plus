@@ -60,16 +60,34 @@ namespace NeeView
                 setting = CreateSetting(size, ImageMimeTypes.Bmp, setting);
                 MagicImageProcessor.ProcessImage(stream, ms, setting);
 
-                ms.Seek(0, SeekOrigin.Begin);
-                var bitmap = new BitmapImage();
-                bitmap.BeginInit();
-                bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                bitmap.StreamSource = ms;
-                bitmap.EndInit();
-                bitmap.Freeze();
-
-                return bitmap;
+                return DecodeBmp(ms);
             }
+        }
+
+        /// <summary>
+        /// メモリ上の BitmapSource を MagicScaler で再スケールする（超分結果に縮小フィルターを適用）。
+        /// </summary>
+        public BitmapSource Create(IPixelSource source, Size size, ProcessImageSettings? setting)
+        {
+            using (var ms = new MemoryStream())
+            {
+                setting = CreateSetting(size, ImageMimeTypes.Bmp, setting);
+                MagicImageProcessor.ProcessImage(source, ms, setting);
+
+                return DecodeBmp(ms);
+            }
+        }
+
+        private static BitmapImage DecodeBmp(MemoryStream ms)
+        {
+            ms.Seek(0, SeekOrigin.Begin);
+            var bitmap = new BitmapImage();
+            bitmap.BeginInit();
+            bitmap.CacheOption = BitmapCacheOption.OnLoad;
+            bitmap.StreamSource = ms;
+            bitmap.EndInit();
+            bitmap.Freeze();
+            return bitmap;
         }
 
         public void CreateImage(Stream stream, BitmapInfo? info, Stream outStream, Size size, BitmapImageFormat format, int quality, CancellationToken token)

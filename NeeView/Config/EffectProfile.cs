@@ -37,6 +37,11 @@ namespace NeeView
         public ImageGridConfig ImageGrid { get; set; } = new();
         public ImageEffectConfig ImageEffect { get; set; } = new();
 
+        /// <summary>
+        /// AI 超分开关（随效果档案保存/切换）。null = 旧档案未记录，切换时不改动当前值。
+        /// </summary>
+        public bool? IsUpscaleEnabled { get; set; }
+
 
         public void Store(Config config)
         {
@@ -48,6 +53,7 @@ namespace NeeView
             ObjectMerge.Merge(ImageResizeFilter, config.ImageResizeFilter);
             ObjectMerge.Merge(ImageGrid, config.ImageGrid);
             ObjectMerge.Merge(ImageEffect, config.ImageEffect);
+            IsUpscaleEnabled = config.Upscale.IsEnabled;
         }
 
         public void Restore(Config config)
@@ -60,6 +66,10 @@ namespace NeeView
             ObjectMerge.Merge(config.ImageResizeFilter, ImageResizeFilter);
             ObjectMerge.Merge(config.ImageGrid, ImageGrid);
             ObjectMerge.Merge(config.ImageEffect, ImageEffect);
+            if (IsUpscaleEnabled is not null)
+            {
+                config.Upscale.IsEnabled = IsUpscaleEnabled.Value;
+            }
         }
 
         public bool ValueEquals(EffectProfile? other)
@@ -76,6 +86,7 @@ namespace NeeView
                 && Equals(this.ImageResizeFilter, other.ImageResizeFilter)
                 && Equals(this.ImageGrid, other.ImageGrid)
                 && Equals(this.ImageEffect, other.ImageEffect)
+                && Equals(this.IsUpscaleEnabled, other.IsUpscaleEnabled)
                 ;
         }
 
@@ -137,6 +148,7 @@ namespace NeeView
             hashCode.Add(obj.ImageResizeFilter);
             hashCode.Add(obj.ImageGrid);
             hashCode.Add(obj.ImageEffect);
+            hashCode.Add(obj.IsUpscaleEnabled);
             return hashCode.ToHashCode();
         }
     }

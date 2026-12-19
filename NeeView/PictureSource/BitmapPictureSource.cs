@@ -65,8 +65,16 @@ namespace NeeView
                 if (upscaled != null)
                 {
                     UpscaleService.LogInfo($"applied: {ArchiveEntry.EntryName} original={PictureInfo?.OriginalSize.Width:f0}x{PictureInfo?.OriginalSize.Height:f0} -> {upscaled.PixelWidth}x{upscaled.PixelHeight}");
-                    PictureInfo?.SetPixelInfo(upscaled);
-                    return upscaled;
+
+                    // 缩放滤镜を有効にしている場合は、超分後の 2x 画像も同じフィルター（Lanczos 等）で
+                    // 表示要求サイズへ縮小する。そのまま返すと WPF 側の Fant 拡縮に回り、脚質が落ちる。
+                    var result = _bitmapFactory.CreateBitmapSource(upscaled, size, setting, token);
+                    if (!ReferenceEquals(result, upscaled))
+                    {
+                        UpscaleService.LogInfo($"filtered: {upscaled.PixelWidth}x{upscaled.PixelHeight} -> {result.PixelWidth}x{result.PixelHeight}");
+                    }
+                    PictureInfo?.SetPixelInfo(result);
+                    return result;
                 }
             }
             catch (OperationCanceledException)

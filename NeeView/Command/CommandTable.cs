@@ -320,6 +320,7 @@ namespace NeeView
                 new ToggleCustomSizeCommand(),
                 new ToggleTrimCommand(),
                 new ToggleResizeFilterCommand(),
+                new ToggleUpscaleCommand(),
                 new ToggleGridCommand(),
                 new ToggleEffectCommand(),
 

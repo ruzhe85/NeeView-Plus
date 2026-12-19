@@ -11,6 +11,8 @@ This is an independent modification and is not affiliated with the upstream NeeV
 - **AI image enhancement**: waifu2x / Real-CUGAN / Real-ESRGAN via ncnn + Vulkan GPU
 - Selectable GPU device; Vulkan required (no CPU fallback)
 - Grayscale-pixel clamping to reduce color blocks / color casts after upscaling
+- AI upscale switch in the Effects panel, saved with Effect profiles; toggle command (default Ctrl+Shift+R, customizable)
+- Upscaled results also go through the resize filter (Lanczos interpolation, optional unsharp mask)
 - Fast preload plus memory/disk cache; cache format JPEG or PNG
 - Everything from upstream NeeView: bmp/jpg/gif/tiff/png/webp/ico/WIC images, zip/rar/7z/lzh/cbz/cbr/cb7, recursive archives, PDF, video playback, touch, mouse gestures, key and gesture customization, drag-to-move/rotate/scale, loupe, facing mode, full screen, slide show, Susie plugins, script extensions
 
